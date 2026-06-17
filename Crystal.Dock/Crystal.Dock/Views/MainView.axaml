@@ -1,0 +1,47 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Crystal.Dock.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Crystal.Dock.Views.MainView"
+             ViewModelLocator.AutoWireViewModel="True"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+        to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File" >
+                <MenuItem Header="_New" />
+                <MenuItem Header="_Open" />
+                <MenuItem Header="_Save" />
+            </MenuItem>
+            <MenuItem Header="_Edit">
+              <MenuItem Header="_Cut"></MenuItem>  
+              <MenuItem Header="_Copy"></MenuItem>  
+               <MenuItem Header="_Parse"></MenuItem>
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="_ToolView" Command="{Binding  OpenToolViewCommand}"></MenuItem>
+                <MenuItem Header="_OutputView" Command="{Binding OpenOutputViewCommand}"></MenuItem>
+                <MenuItem Header="-"></MenuItem>
+                <MenuItem Header="_SwitchTheme" Command="{Binding SwitchThemeCommand}"></MenuItem>
+            </MenuItem>
+        </Menu>
+        <Border DockPanel.Dock="Top" BorderBrush="LightGray" BorderThickness="0 1 0 0"></Border>
+        <DockShell>
+            <Grid  ColumnDefinitions="2*,8,*">
+                <Grid RowDefinitions="3*,8,2*">
+                    <DockRegion SelectedItem="{Binding LeftTopSelectedItem,Mode=TwoWay}"   ItemsSource="{Binding LeftTopItems}" ShowAddDoc="True" Grid.Row="0" AddDocCommand="{Binding AddDocCommand}"></DockRegion>
+                    <DockSplitter Grid.Row="1"></DockSplitter>
+                    <DockRegion SelectedItem="{Binding LeftBottomSelectedItem,Mode=TwoWay}" ShowTabStripPlacementPicker="True" ItemsSource="{Binding LeftDownItems}" Grid.Row="2"></DockRegion>
+                </Grid>
+                <DockSplitter Grid.Column="1"></DockSplitter>
+                <DockRegion SelectedItem="{Binding RightSelectedItem,Mode=TwoWay}" ShowTabStripPlacementPicker="True" TabStripPlacement="Right"  ItemsSource="{Binding RightItems}" Grid.Column="2"></DockRegion>
+            </Grid>
+        </DockShell>
+    </DockPanel>
+</UserControl>

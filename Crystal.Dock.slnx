@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/解决方案项/">
+    <File Path="Crystal.Dock/Directory.Build.props" />
+    <File Path="Crystal.Dock/Directory.Packages.props" />
+  </Folder>
+  <Project Path="Crystal.Dock/Crystal.Dock.Android/Crystal.Dock.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Crystal.Dock/Crystal.Dock.Browser/Crystal.Dock.Browser.csproj" />
+  <Project Path="Crystal.Dock/Crystal.Dock.Desktop/Crystal.Dock.Desktop.csproj" />
+  <Project Path="Crystal.Dock/Crystal.Dock.iOS/Crystal.Dock.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Crystal.Dock/Crystal.Dock/Crystal.Dock.csproj" />
+</Solution>
