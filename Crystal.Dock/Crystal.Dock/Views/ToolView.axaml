@@ -6,5 +6,8 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Crystal.Dock.Views.ToolView"
              x:DataType="viewmodels:ToolViewModel">
-    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">Tool View</TextBlock>
+    <StackPanel VerticalAlignment="Center">
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">Tool View</TextBlock>
+        <TextBlock Text="{Binding  TestValue}"></TextBlock>
+    </StackPanel>
 </UserControl>

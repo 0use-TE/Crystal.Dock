@@ -1,11 +1,12 @@
-﻿using GOZA.Dock;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using GOZA.Dock;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Crystal.Dock.ViewModels
 {
-    internal class ToolViewModel : DockViewModel
+    internal partial class ToolViewModel : DockViewModel
     {
         public  override string Id => "tool";
 
@@ -16,5 +17,7 @@ namespace Crystal.Dock.ViewModels
         public override bool IsClosable => true;
 
         public override DockPosition DockPosition => DockPosition.Right;
+        [ObservableProperty]
+        private int _testValue=Random.Shared.Next(10000);
     }
 }
